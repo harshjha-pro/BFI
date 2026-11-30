@@ -210,15 +210,28 @@ async function sendEnquiry(row) {
 }
 
 /* ---------- shared chrome ---------- */
+const UI_USER = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c1.1-3.9 3.9-5.9 7.2-5.9s6.1 2 7.2 5.9"/></svg>';
+const UI_DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg>';
+const ACCT_LINKS = [["overview", "Overview"], ["invitations", "My invitations"], ["saved", "Saved designs"], ["profile", "Profile & security"]];
 function renderAuthSlot() {
+  const first = String(displayName() || "Account").trim().split(/\s+/)[0].slice(0, 14);
   $$("[data-auth-slot]").forEach((el) => {
-    el.innerHTML = user()
-      ? `<a class="avatar" href="/account" title="My account" aria-label="My account">${esc((displayName()[0] || "B").toUpperCase())}</a>`
-      : `<a class="util-link" href="/login">Sign in</a>`;
+    if (!user()) { el.innerHTML = `<a class="util-link hdr-signin" href="/login">${UI_USER}<span>Sign in</span></a>`; return; }
+    el.innerHTML = `<div class="acct-menu"><button type="button" class="acct-btn" aria-haspopup="true" aria-expanded="false">${UI_USER}<span>${esc(first)}</span>${UI_DOWN}</button>
+      <div class="acct-pop" hidden><div class="acct-pop-h"><b>${esc(displayName() || "My account")}</b><small>${esc(user()?.email || "")}</small></div>
+      ${ACCT_LINKS.map(([id, t]) => `<a href="/account#${id}">${t}</a>`).join("")}<button type="button" class="acct-out">Log out</button></div></div>`;
+    const btn = el.querySelector(".acct-btn"), pop = el.querySelector(".acct-pop");
+    const set = (on) => { pop.hidden = !on; btn.setAttribute("aria-expanded", on); };
+    btn.addEventListener("click", (e) => { e.stopPropagation(); set(pop.hidden); if (!pop.hidden) pop.querySelector("a")?.focus(); });
+    document.addEventListener("click", (e) => { if (!el.contains(e.target)) set(false); });
+    el.addEventListener("keydown", (e) => { if (e.key === "Escape") { set(false); btn.focus(); } });
+    pop.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => set(false)));
+    pop.querySelector(".acct-out").addEventListener("click", async () => { await sb.auth.signOut(); location.href = "/"; });
   });
   $$("[data-auth-menu]").forEach((el) => {
     el.innerHTML = user()
-      ? `<a class="btn btn-outline btn-block" href="/account">My account</a>`
+      ? `<div class="sheet-acct"><span class="sheet-acct-i">${UI_USER}</span><span><b>${esc(displayName() || "My account")}</b><small>${esc(user()?.email || "")}</small></span></div>
+         <div class="sheet-acct-links">${ACCT_LINKS.map(([id, t]) => `<a href="/account#${id}">${t}</a>`).join("")}</div>`
       : `<a class="btn btn-outline btn-block" href="/login">Sign in</a>`;
   });
 }
@@ -936,6 +949,7 @@ pages.account = async () => {
   root.addEventListener("click", (e) => { const g = e.target.closest("[data-go]"); if (!g) return; e.preventDefault(); show(g.dataset.go, true); });
   root.addEventListener("keydown", (e) => { const g = e.target.closest("[data-go][role=button]"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); show(g.dataset.go, true); } });
   addEventListener("popstate", () => show(location.hash.slice(1)));
+  addEventListener("hashchange", () => show(location.hash.slice(1)));
   show(location.hash === "#reset" ? "profile" : location.hash.slice(1));
   // invitations list with tabs
   const drawInv = (tab) => {
