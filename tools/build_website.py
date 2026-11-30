@@ -12,7 +12,7 @@ from html import escape
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "site"
-V = "20261130a"  # bump to bust browser caches for css/js
+V = "20261130b"  # bump to bust browser caches for css/js
 BASE = "https://bfiluxe.com"
 ART = "img/art/"
 IMGBASE = "https://oaosapkkzoynaqpnmvrj.supabase.co/storage/v1/object/public/site/"
@@ -249,6 +249,7 @@ def header(active):
   <div class="hdr-actions">
     <span data-auth-slot class="auth-slot"><a class="util-link" href="login.html">Sign in</a></span>
     <a class="btn btn-primary btn-sm hdr-cta" href="customize.html" data-track="hdr_start">Start your invitation</a>
+    <span data-auth-mini class="auth-mini"><a class="hdr-icon" href="login.html" aria-label="Sign in"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c1.1-3.9 3.9-5.9 7.2-5.9s6.1 2 7.2 5.9"/></svg></a></span>
     <button class="icon-btn menu-btn" data-menu-open aria-label="Open menu" aria-controls="menu" aria-expanded="false">{icon(I["menu"])}</button>
   </div>
 </div></header>
@@ -264,7 +265,8 @@ def footer():
     return f'''<footer class="ftr"><div class="wrap">
   <div class="ftr-grid">
     <div class="ftr-brand"><a href="index.html" class="ftr-logo" aria-label="Bfiluxe, home"><img class="brand-el" src="img/elephant.webp" alt="" width="40" height="30"><span class="wordmark">BFILUXE</span></a>
-      <p>Invitations made extraordinary. Digital Marwari wedding invitations, invitation websites and videos, rooted in family tradition.</p></div>
+      <p>Invitations made extraordinary. Digital Marwari wedding invitations, invitation websites and videos, rooted in family tradition.</p>
+      <div class="ftr-social" data-social aria-label="Bfiluxe on social media"><a data-wa aria-label="WhatsApp" title="WhatsApp">{WA}</a></div></div>
     <div><h4>Explore</h4><ul><li><a href="invitations.html">Invitations</a></li><li><a href="videos.html">Invitation videos</a></li><li><a href="how-it-works.html">How It Works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="contact.html">Contact</a></li></ul></div>
     <div><h4>Resources</h4><ul><li><a href="features.html">Features</a></li><li><a href="resources.html">Guides</a></li><li><a href="faq.html">FAQ</a></li><li><a href="free-cards.html">Free card maker</a></li><li><a href="login.html">My account</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a data-wa>WhatsApp {BIZ["phone"]}</a></li><li><a href="tel:{BIZ["tel"]}">Call {BIZ["phone"]}</a></li><li><a href="mailto:{BIZ["email"]}">{BIZ["email"]}</a></li><li>{BIZ["city"]}, {BIZ["region"]}, India</li><li>{BIZ["hours"]}</li><li><a href="bfi-contact.vcf" download>Save our contact card</a></li></ul></div>
