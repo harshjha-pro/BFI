@@ -2581,3 +2581,19 @@ a.ac-tile:hover{transform:translateY(-2px)}
 .sheet-acct small{display:block;font-size:12px;color:#8a7d74;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
 .sheet-acct-links{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
 .sheet-acct-links a{padding:10px 12px;border-radius:12px;border:1px solid var(--rule,#E2D9CF);font:500 13px var(--sans);color:var(--ink);text-decoration:none;text-align:center}
+
+/* ===== Phone header: account icon next to the menu ===== */
+.auth-mini{display:inline-flex;align-items:center}
+@media (min-width:1080px){.auth-mini{display:none}}
+.hdr-icon{position:relative;width:42px;height:42px;border-radius:50%;border:1px solid var(--rule,#E2D9CF);background:#fff;display:grid;place-items:center;color:var(--ink);text-decoration:none;transition:background .2s}
+.hdr-icon:hover{background:#F6F0EA}
+.hdr-icon svg{width:21px;height:21px}
+.hdr-icon.on{border-color:#D9CBB6;background:#FBF6EC;color:var(--wine,#4B202A)}
+.hdr-icon.on i{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#2F7A45;border:2px solid #fff}
+.hdr-actions{gap:10px}
+
+/* ===== Footer social icons ===== */
+.ftr-social{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.ftr-social a{width:40px;height:40px;border-radius:50%;border:1px solid var(--rule,#E2D9CF);display:grid;place-items:center;color:var(--wine,#4B202A);text-decoration:none;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.ftr-social a:hover{background:var(--wine,#4B202A);border-color:var(--wine,#4B202A);color:#F8E9C8;transform:translateY(-2px)}
+.ftr-social svg{width:19px;height:19px}
