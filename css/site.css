@@ -2552,3 +2552,32 @@ a.ac-tile:hover{transform:translateY(-2px)}
 }
 @media (max-width:520px){.ac-steps ol{grid-template-columns:1fr}}
 .ac-two #pw-box p{text-align:left!important}
+
+/* ===== Header account: icon + name + menu (no letter circle) ===== */
+.hdr-signin{display:inline-flex!important;align-items:center;gap:8px;font:500 14px/1 var(--sans)!important;color:var(--ink)!important;text-decoration:none;padding:9px 12px;border-radius:999px;transition:background .2s}
+.hdr-signin:hover{background:#F6F0EA}
+.hdr-signin svg,.acct-btn svg{width:20px;height:20px;flex:none}
+.acct-menu{position:relative}
+.acct-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rule,#E2D9CF);background:#fff;border-radius:999px;padding:7px 12px 7px 10px;font:500 14px/1 var(--sans);color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s}
+.acct-btn:hover,.acct-btn[aria-expanded="true"]{background:#F6F0EA;border-color:#D9CBB6}
+.acct-btn svg:last-child{width:16px;height:16px;color:#8a7d74;transition:transform .2s}
+.acct-btn[aria-expanded="true"] svg:last-child{transform:rotate(180deg)}
+.acct-btn span{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-pop{position:absolute;right:0;top:calc(100% + 10px);width:250px;background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(40,20,15,.16),0 2px 6px rgba(40,20,15,.06);padding:8px;z-index:80}
+.acct-pop[hidden]{display:none}
+.acct-pop-h{padding:10px 12px 12px;border-bottom:1px solid #F1EBE0;margin-bottom:6px}
+.acct-pop-h b{display:block;font:600 14px var(--sans);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acct-pop-h small{display:block;font-size:12px;color:#8a7d74;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.acct-pop a,.acct-pop button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:10px;font:500 13.5px/1.2 var(--sans);color:var(--ink);text-decoration:none;cursor:pointer}
+.acct-pop a:hover,.acct-pop a:focus-visible,.acct-pop button:hover{background:#FBF6EC;outline:none}
+.acct-pop .acct-out{color:#B33A3A;margin-top:4px;border-top:1px solid #F1EBE0;border-radius:0 0 10px 10px;padding-top:12px}
+/* keep "Sign in" visible on mid-size screens too */
+@media(min-width:980px) and (max-width:1180px){.util-link.hdr-signin{display:inline-flex!important}.hdr-signin span{display:none}.acct-btn span{display:none}}
+/* mobile menu: account block */
+.sheet-acct{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#FBF6EC;margin-bottom:8px}
+.sheet-acct-i{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--wine);flex:none}
+.sheet-acct-i svg{width:22px;height:22px}
+.sheet-acct b{display:block;font:600 14px var(--sans)}
+.sheet-acct small{display:block;font-size:12px;color:#8a7d74;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
+.sheet-acct-links{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.sheet-acct-links a{padding:10px 12px;border-radius:12px;border:1px solid var(--rule,#E2D9CF);font:500 13px var(--sans);color:var(--ink);text-decoration:none;text-align:center}
