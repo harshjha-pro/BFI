@@ -524,6 +524,13 @@ RENDER.analytics = async (m) => {
   animate(m);
 };
 
+const SOC = [
+  ["instagram", "Instagram", "https://www.instagram.com/yourpage", /^https:\/\/(www\.)?instagram\.com\/[\w.\-/?=&%]+$/i],
+  ["facebook", "Facebook", "https://www.facebook.com/yourpage", /^https:\/\/(www\.|m\.)?(facebook\.com|fb\.com)\/[\w.\-/?=&%]+$/i],
+  ["youtube", "YouTube", "https://www.youtube.com/@yourchannel", /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\/[\w.\-/?=&%@]+$/i],
+  ["pinterest", "Pinterest", "https://in.pinterest.com/yourpage", /^https:\/\/([a-z]{2}\.|www\.)?(pinterest\.com|pinterest\.co\.in|pin\.it)\/[\w.\-/?=&%]+$/i],
+  ["x", "X (Twitter)", "https://x.com/yourpage", /^https:\/\/(www\.)?(x\.com|twitter\.com)\/[\w.\-/?=&%]+$/i],
+];
 RENDER.settings = async (m) => {
   await Promise.all([load.settings(), load.audit()]);
   const an = S.settings.announcement || {};
@@ -535,6 +542,10 @@ RENDER.settings = async (m) => {
       <label class="f" for="an-t">Text (up to 120 characters)</label><input class="in" id="an-t" maxlength="120" value="${esc(an.text || "")}" placeholder="Wedding season offer: up to 40% off until 31 January">
       <label class="f" for="an-l" style="margin-top:12px">Link (optional, a bfiluxe.com page or WhatsApp)</label><input class="in" id="an-l" maxlength="200" value="${esc(an.link || "")}" placeholder="https://bfiluxe.com/pricing">
       <div class="row" style="margin-top:14px"><button class="btn" type="submit">Save offer bar</button></div></form></div>
+    <div class="card" style="margin:0"><div class="sec-h"><h2>Social media links</h2></div>
+      <p class="muted small" style="margin:-4px 0 12px">Shown as icons in the website footer. Paste the full address of each page; leave a box empty to hide that icon. WhatsApp is always shown.</p>
+      <form id="socf" novalidate>${SOC.map(([k, t, ph]) => `<label class="f" for="so-${k}" style="margin-top:10px">${t}</label><input class="in" id="so-${k}" data-soc="${k}" maxlength="200" value="${esc((S.settings.social || {})[k] || "")}" placeholder="${ph}">`).join("")}
+      <div class="row" style="margin-top:14px"><button class="btn" type="submit">Save social links</button></div></form></div>
     <div class="card" style="margin:0"><div class="sec-h"><h2>Your account</h2></div>
       <dl class="info" style="margin:0 0 14px;box-shadow:none;background:#FBF8F2"><dt>Email</dt><dd>${esc(S.user?.email)}</dd><dt>Two-step sign-in</dt><dd>${factors.length ? `On · ${esc(factors[0].friendly_name || "authenticator app")}` : "Off"}</dd><dt>Auto sign-out</dt><dd>After ${IDLE_MIN} minutes without activity, and when you close the tab</dd></dl>
       <form id="pwf" novalidate><label class="f" for="p1">New password (12+ characters)</label><input class="in" id="p1" type="password" autocomplete="new-password" minlength="12" maxlength="200">
@@ -542,6 +553,13 @@ RENDER.settings = async (m) => {
       <div class="row" style="margin-top:14px"><button class="btn" type="submit">Change password</button><button class="btn btn-ghost" type="button" id="out-all">Sign out on all devices</button></div></form></div></div>
     <div class="card"><div class="sec-h"><h2>Change history</h2><span class="muted small">Every change made in this admin, newest first</span></div>
       ${(S.audit || []).length ? `<div class="tbl-wrap"><table class="t"><thead><tr><th>When</th><th>Who</th><th>What</th></tr></thead><tbody>${S.audit.map((a) => `<tr><td>${esc(new Date(a.at).toLocaleString("en-IN"))}</td><td>${esc(a.who || "—")}</td><td>${esc(auditLine(a))}</td></tr>`).join("")}</tbody></table></div>` : '<p class="muted small">No changes yet.</p>'}</div>`;
+  m.querySelector("#socf").addEventListener("submit", async (e) => {
+    e.preventDefault(); const value = {};
+    for (const [k, t, , re] of SOC) { const v = m.querySelector(`#so-${k}`).value.trim();
+      if (v && !re.test(v)) return toast(`${t}: paste the full address, e.g. ${SOC.find((x) => x[0] === k)[2]}`, true);
+      if (v) value[k] = v; }
+    try { await q(sb.from("site_settings").upsert({ key: "social", value, updated_at: new Date().toISOString() })); S.settings.social = value; toast("Saved. The icons show in the website footer now."); } catch (err) { fail(err); }
+  });
   m.querySelector("#anf").addEventListener("submit", async (e) => {
     e.preventDefault(); const link = m.querySelector("#an-l").value.trim();
     if (link && !/^(https:\/\/(bfiluxe\.com|www\.bfiluxe\.com|wa\.me)(\/|$)|\/[^/])/.test(link)) return toast("The link must be a bfiluxe.com page or a wa.me WhatsApp link.", true);

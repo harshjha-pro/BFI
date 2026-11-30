@@ -137,6 +137,29 @@ async function invitations() {
   } catch { _inv = FALLBACK; }
   return _inv;
 }
+/* ---------- footer social icons (links are set in the admin: Settings -> Social media) ---------- */
+const SOCIAL = {
+  instagram: ["Instagram", /^https:\/\/(www\.)?instagram\.com\/[\w.\-/?=&%]+$/i, '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/>'],
+  facebook: ["Facebook", /^https:\/\/(www\.|m\.)?(facebook\.com|fb\.com)\/[\w.\-/?=&%]+$/i, '<path d="M13.5 21v-7.5h2.6l.4-3h-3v-1.9c0-.9.3-1.5 1.5-1.5h1.6V4.4a20 20 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z" fill="currentColor"/>'],
+  youtube: ["YouTube", /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\/[\w.\-/?=&%@]+$/i, '<rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.2 9.2v5.6l4.8-2.8z" fill="currentColor"/>'],
+  pinterest: ["Pinterest", /^https:\/\/([a-z]{2}\.|www\.)?(pinterest\.com|pinterest\.co\.in|pin\.it)\/[\w.\-/?=&%]+$/i, '<path d="M12.3 3C7.4 3 5 6.4 5 9.3c0 1.7.7 3.3 2.1 3.9.2.1.4 0 .5-.3l.2-.8c.1-.3 0-.4-.2-.6-.4-.5-.7-1.2-.7-2.1 0-2.7 2-5.2 5.3-5.2 2.9 0 4.5 1.8 4.5 4.1 0 3.1-1.4 5.7-3.4 5.7-1.1 0-2-.9-1.7-2.1.3-1.4 1-2.9 1-3.9 0-.9-.5-1.6-1.5-1.6-1.2 0-2.1 1.2-2.1 2.8 0 1 .3 1.7.3 1.7l-1.4 5.9c-.4 1.7-.1 3.9 0 4.1 0 .1.2.2.3.1.1-.2 1.5-1.8 1.9-3.5l.7-2.9c.4.7 1.5 1.4 2.6 1.4 3.4 0 5.7-3.1 5.7-7.3C19.1 5.9 16.4 3 12.3 3z" fill="currentColor"/>'],
+  x: ["X", /^https:\/\/(www\.)?(x\.com|twitter\.com)\/[\w.\-/?=&%]+$/i, '<path d="M4.5 4h4.3l3.6 5 4.2-5h2.2l-5.4 6.4L20 20h-4.3l-3.9-5.4L7.2 20H5l5.8-6.9z" fill="currentColor"/>'],
+};
+function renderSocial(v) {
+  const s = v?.social || {};
+  $$("[data-social]").forEach((box) => {
+    box.querySelectorAll("[data-soc]").forEach((a) => a.remove());
+    for (const [k, [label, ok, path]] of Object.entries(SOCIAL)) {
+      const url = typeof s[k] === "string" ? s[k].trim() : "";
+      if (!ok.test(url)) continue;
+      const a = document.createElement("a");
+      a.href = url; a.target = "_blank"; a.rel = "noopener me"; a.dataset.soc = k; a.setAttribute("aria-label", "Bfiluxe on " + label); a.title = label;
+      a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`;
+      box.insertBefore(a, box.querySelector("[data-wa]"));
+    }
+  });
+}
+
 /* ---------- live prices & offer bar (changed in the admin) ---------- */
 const fmtINR = (n) => "₹" + Number(n).toLocaleString("en-IN");
 let _live, LIVE_NOW = null;
@@ -159,6 +182,7 @@ const livePkg = (v, kind, t) => { const o = (kind === "v" ? v?.video_packages : 
   return { price: Math.round(+o.price), mrp: +o.mrp > +o.price ? Math.round(+o.mrp) : 0, days: typeof o.days === "string" ? o.days.slice(0, 40) : "" }; };
 (async () => {
   const v = await liveSettings(); if (!v) return;
+  try { renderSocial(v); } catch {}
   document.querySelectorAll("[data-k]").forEach((el) => {
     const [kind, t, f] = el.dataset.k.split(":"); const o = livePkg(v, kind, t); if (!o) return;
     if (f === "price") { el.dataset.v = o.price; el.textContent = fmtINR(o.price); }
@@ -227,6 +251,11 @@ function renderAuthSlot() {
     el.addEventListener("keydown", (e) => { if (e.key === "Escape") { set(false); btn.focus(); } });
     pop.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => set(false)));
     pop.querySelector(".acct-out").addEventListener("click", async () => { await sb.auth.signOut(); location.href = "/"; });
+  });
+  $$("[data-auth-mini]").forEach((el) => {
+    el.innerHTML = user()
+      ? `<a class="hdr-icon on" href="/account" aria-label="My account (${esc(first)})">${UI_USER}<i aria-hidden="true"></i></a>`
+      : `<a class="hdr-icon" href="/login" aria-label="Sign in">${UI_USER}</a>`;
   });
   $$("[data-auth-menu]").forEach((el) => {
     el.innerHTML = user()
