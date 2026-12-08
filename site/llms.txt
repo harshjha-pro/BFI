@@ -9,6 +9,11 @@
 - One free round of changes; spelling fixes always free. Links stay live at least 6 months after the wedding.
 - Contact: WhatsApp/phone +91 89495 09745, email myselfhkjha@gmail.com, 10am – 8pm, all days.
 
+## For AI agents
+- MCP server (read-only: designs, live prices, business details): https://oaosapkkzoynaqpnmvrj.supabase.co/functions/v1/mcp (Streamable HTTP, no login). Server card: https://bfiluxe.com/.well-known/mcp/server-card.json
+- Every page is available as Markdown: send `Accept: text/markdown`, or add `.md` to the page address (e.g. https://bfiluxe.com/pricing.md, https://bfiluxe.com/index.md).
+- [About](https://bfiluxe.com/about): who we are, how we work, where we are
+
 ## Pages
 - [Invitation designs](https://bfiluxe.com/invitations): Royal, Traditional, Elegant and Modern collections
 - [Pricing](https://bfiluxe.com/pricing): packages and feature comparison

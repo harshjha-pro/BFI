@@ -1,0 +1,65 @@
+{
+  "name": "bfiluxe",
+  "title": "Bfiluxe — digital Marwari wedding invitations",
+  "version": "1.0.0",
+  "description": "Read-only catalogue of Bfiluxe: wedding invitation designs, live package prices in INR, and business details (contact, ordering, payment terms). No login needed.",
+  "serverInfo": {
+    "name": "bfiluxe",
+    "title": "Bfiluxe",
+    "version": "1.0.0"
+  },
+  "protocolVersion": "2025-06-18",
+  "endpoint": "https://oaosapkkzoynaqpnmvrj.supabase.co/functions/v1/mcp",
+  "url": "https://oaosapkkzoynaqpnmvrj.supabase.co/functions/v1/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://oaosapkkzoynaqpnmvrj.supabase.co/functions/v1/mcp",
+    "url": "https://oaosapkkzoynaqpnmvrj.supabase.co/functions/v1/mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://oaosapkkzoynaqpnmvrj.supabase.co/functions/v1/mcp"
+    }
+  ],
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "tools": [
+    {
+      "name": "list_designs",
+      "description": "All invitation designs with collection, package, starting price (INR) and page URL.",
+      "readOnly": true
+    },
+    {
+      "name": "get_design",
+      "description": "One design by slug: description, features, price, live demo and page URLs.",
+      "readOnly": true
+    },
+    {
+      "name": "get_pricing",
+      "description": "Invitation-website and video packages: price, regular price and delivery time.",
+      "readOnly": true
+    },
+    {
+      "name": "get_business_info",
+      "description": "What Bfiluxe offers, location, contact, ordering, payment terms and policies.",
+      "readOnly": true
+    }
+  ],
+  "provider": {
+    "name": "Bfiluxe",
+    "url": "https://bfiluxe.com/",
+    "contact": "myselfhkjha@gmail.com"
+  },
+  "homepage": "https://bfiluxe.com/",
+  "documentation": "https://bfiluxe.com/llms.txt",
+  "iconUrl": "https://bfiluxe.com/img/icon-512.png",
+  "license": "Content © Bfiluxe. Search and AI answers allowed with a link; AI training not allowed (see robots.txt Content-Signal)."
+}

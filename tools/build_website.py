@@ -23,6 +23,8 @@ BIZ = {
     "hours": "10am – 8pm, all days",
 }
 TODAY = date.today().isoformat()
+# Official profiles (also shown in the footer). Used as schema.org sameAs so agents can match the entity.
+SAME_AS = ["https://www.instagram.com/bfiluxe.studio/", "https://in.pinterest.com/hellobfiluxe/", "https://wa.me/918949509745"]
 
 # Catalogue (mirrors the `invitations` table seed in supabase/migrations)
 CATALOG = [
@@ -225,7 +227,7 @@ def faq_ld(items):
 
 
 ORG_LD = {
-    "@context": "https://schema.org", "@type": "ProfessionalService", "@id": BASE + "/#business",
+    "@context": "https://schema.org", "@type": ["Organization", "LocalBusiness", "ProfessionalService"], "@id": BASE + "/#business",
     "name": BIZ["name"], "alternateName": "Bfiluxe", "url": BASE + "/",
     "logo": BASE + "/img/icon-512.png", "image": BASE + "/img/og-image.jpg",
     "description": "Premium digital wedding invitations for Marwari families: mobile invitation websites with every ritual, family names, venues with maps, RSVP and a QR code, shared on WhatsApp.",
@@ -234,7 +236,10 @@ ORG_LD = {
     "areaServed": [{"@type": "Country", "name": "India"}, "Worldwide (NRI families)"],
     "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:00", "closes": "20:00"},
     "knowsLanguage": ["en", "hi"],
-    "contactPoint": {"@type": "ContactPoint", "telephone": BIZ["tel"], "contactType": "customer service", "availableLanguage": ["English", "Hindi"]},
+    "contactPoint": {"@type": "ContactPoint", "telephone": BIZ["tel"], "email": BIZ["email"], "contactType": "customer service", "availableLanguage": ["English", "Hindi"]},
+    "sameAs": SAME_AS,
+    "foundingLocation": {"@type": "Place", "name": "Jaipur, Rajasthan, India"},
+    "slogan": "Invitations made extraordinary",
 }
 
 
@@ -267,11 +272,11 @@ def footer():
     <div class="ftr-brand"><a href="index.html" class="ftr-logo" aria-label="Bfiluxe, home"><img class="brand-el" src="img/elephant.webp" alt="" width="40" height="30"><span class="wordmark">BFILUXE</span></a>
       <p>Invitations made extraordinary. Digital Marwari wedding invitations, invitation websites and videos, rooted in family tradition.</p>
       <div class="ftr-social" data-social aria-label="Bfiluxe on social media"><a data-wa aria-label="WhatsApp" title="WhatsApp">{WA}</a></div></div>
-    <div><h4>Explore</h4><ul><li><a href="invitations.html">Invitations</a></li><li><a href="videos.html">Invitation videos</a></li><li><a href="how-it-works.html">How It Works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h4>Explore</h4><ul><li><a href="invitations.html">Invitations</a></li><li><a href="videos.html">Invitation videos</a></li><li><a href="how-it-works.html">How It Works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About us</a></li><li><a href="contact.html">Contact</a></li></ul></div>
     <div><h4>Resources</h4><ul><li><a href="features.html">Features</a></li><li><a href="resources.html">Guides</a></li><li><a href="faq.html">FAQ</a></li><li><a href="free-cards.html">Free card maker</a></li><li><a href="login.html">My account</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a data-wa>WhatsApp {BIZ["phone"]}</a></li><li><a href="tel:{BIZ["tel"]}">Call {BIZ["phone"]}</a></li><li><a href="mailto:{BIZ["email"]}">{BIZ["email"]}</a></li><li>{BIZ["city"]}, {BIZ["region"]}, India</li><li>{BIZ["hours"]}</li><li><a href="bfi-contact.vcf" download>Save our contact card</a></li></ul></div>
   </div>
-  <div class="ftr-bot"><span>© <span data-year></span> Bfiluxe</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span></div>
+  <div class="ftr-bot"><span>© <span data-year></span> Bfiluxe</span><span><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span></div>
 </div></footer>'''
 
 
@@ -456,9 +461,10 @@ def page(slug, title, desc, body, active=None, bar=True, ld=None, index=True, og
         body += cta()  # every marketing page ends on the same minimal call to action
     title, desc = TITLES.get(slug, title), DESCS.get(slug, desc)
     url = f"{BASE}/{path if path is not None else (slug + '.html' if slug != 'index' else '')}"
+    md_href = f"/{slug}.md"
     ld = list(ld or [])
     if index and slug not in ("index", "404"):
-        have = {x.get("@type") for x in ld}
+        have = {t for x in ld for t in (x.get("@type") if isinstance(x.get("@type"), list) else [x.get("@type")])}
         name = title.split(" | ")[0]
         # every indexable page says what it is and where it sits (helps search and AI answers cite the right page)
         if not have & {"WebPage", "AboutPage", "ContactPage", "CollectionPage", "Article", "FAQPage", "Product"}:
@@ -493,6 +499,8 @@ def page(slug, title, desc, body, active=None, bar=True, ld=None, index=True, og
 <link rel="icon" href="img/favicon-32.png?v=2" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" type="text/markdown" href="{md_href}" title="This page as Markdown">
+<link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://oaosapkkzoynaqpnmvrj.supabase.co" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Tiro+Devanagari+Hindi&family=Great+Vibes&display=swap" rel="stylesheet">
@@ -1367,7 +1375,7 @@ PRIV = f'''<section class="phead"><div class="wrap"><h1>Privacy Policy</h1><p cl
 <h2>What we collect</h2><ul><li>Details you send in enquiry and customize forms: names, phone, email, wedding date, city, functions, venues and messages.</li><li>Account details if you create an account: name, email, phone, saved drafts, favourites and reviews.</li><li>Basic technical data needed to run the website securely.</li></ul>
 <h2>How we use it</h2><ul><li>To reply to your enquiry and make your invitation.</li><li>To contact you on WhatsApp, phone or email about your order.</li><li>We never sell your data and never use it for unrelated advertising.</li></ul>
 <h2>Your invitation</h2><p>Your invitation is published at a private link. Anyone you share the link with can open it. Ask us at any time to take it down.</p>
-<h2>Storage</h2><p>Data is stored with our hosting providers (Supabase and Vercel) using encrypted connections. Only you and the Bfiluxe team can see your enquiries and drafts.</p>
+<h2>Storage</h2><p>Data is stored with our hosting providers (Supabase for accounts and enquiries, Hostinger for the website) using encrypted connections. Only you and the Bfiluxe team can see your enquiries and drafts.</p>
 <h2>Your choices</h2><p>Ask us to view, correct or delete your data by writing to <a href="mailto:{BIZ["email"]}">{BIZ["email"]}</a> or WhatsApp {BIZ["phone"]}.</p>
 </div></article>'''
 page("privacy", "Privacy Policy · Bfiluxe", "How Bfiluxe collects, uses and protects your information.", PRIV, None)
@@ -1430,10 +1438,17 @@ page("faq", "FAQ: Digital Marwari Wedding Invitations, Kankotri, RSVP & Pricing 
 
 
 # ---------------- Our Work was removed (13 Nov 2026): old addresses forward to the invitations ----------------
-(OUT / "about.html").write_text(f'''<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=index.html"><link rel="canonical" href="{BASE}/"><title>Bfiluxe</title></head>
-<body><p><a href="index.html">Go to Bfiluxe</a></p></body></html>
-''')
+ABOUT = f'''<section class="phead"><div class="wrap"><h1>About Bfiluxe</h1><p class="lead">A Jaipur studio making digital Marwari wedding invitations, set by hand for every family.</p></div></section>
+<article class="sec guide"><div class="wrap narrow legal">
+<h2>What we make</h2><p>Bfiluxe makes <a href="invitations.html">invitation websites</a> and <a href="videos.html">invitation videos</a> for Marwari and Rajasthani weddings. One link carries every function, from Ganesh Sthapana and Mayra to Phere and the reception, with the elders' names, a map for each venue, music and RSVP, ready to share on WhatsApp.</p>
+<h2>How we work</h2><ul><li>You choose a design and share your details online or on WhatsApp, in English, Hindi or both.</li><li>We set your invitation by hand and send a private preview to check.</li><li>You pay 50% to start and the rest only after you approve. One round of changes is included, and spelling fixes are always free.</li><li>Your link stays live through the wedding and for at least six months after.</li></ul>
+<h2>Where we are</h2><p>Our studio is in {BIZ["city"]}, {BIZ["region"]}, India. We work online, so families anywhere in India or abroad can order without travelling. We reply on WhatsApp {BIZ["hours"]}.</p>
+<h2>Contact</h2><p>WhatsApp or call <a href="tel:{BIZ["tel"]}">{BIZ["phone"]}</a>, email <a href="mailto:{BIZ["email"]}">{BIZ["email"]}</a>, or use the <a href="contact.html">contact page</a>. Follow our work on <a href="https://www.instagram.com/bfiluxe.studio/" rel="me noopener" target="_blank">Instagram</a> and <a href="https://in.pinterest.com/hellobfiluxe/" rel="me noopener" target="_blank">Pinterest</a>.</p>
+<h2>Policies</h2><p>Read our <a href="pricing.html">pricing</a>, <a href="terms.html">terms of service</a> and <a href="privacy.html">privacy policy</a>.</p>
+</div></article>'''
+page("about", "About Bfiluxe · Digital Marwari Wedding Invitations from Jaipur",
+     "Bfiluxe is a Jaipur studio making digital Marwari wedding invitation websites and videos, set by hand, shared on WhatsApp.",
+     ABOUT, None, ld=[ORG_LD])
 for _old in ("work", "work-mahi-ayush", "work-chittorgarh-engagement"):
     (OUT / f"{_old}.html").write_text(f'''<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0; url=invitations.html"><link rel="canonical" href="{BASE}/invitations.html"><title>Invitations · Bfiluxe</title></head>
@@ -1797,9 +1812,13 @@ page("resources", "Marwari Wedding Invitation Guides & Resources | Bfiluxe", "Fr
 
 LIVE_LLMS = ", ".join(f"[{t}]({BASE}/live-demo-{n}/) ({m})" for n, t, c, m, d in LIVE)
 # ---------------- robots, sitemap, llms.txt, vCard ----------------
-PUBLIC = ["", "invitations.html", "pricing.html", "how-it-works.html", "demo.html", "features.html", "live-demo-1/", "live-demo-2/", "live-demo-3/", "live-demo-4/", "live-demo-5/", "guide.html", "resources.html", "digital-vs-printed-kankotri.html", "inviting-guests-mayra-pithi-phere.html", "marwari-wedding-invitation-website.html", "marwari-kankotri-online.html", "hindi-wedding-invitation.html", "wedding-invitation-website-rsvp.html", "rajasthani-digital-wedding-invitation.html", "videos.html", "free-cards.html", "faq.html", "contact.html", "customize.html",
+PUBLIC = ["", "about.html", "invitations.html", "pricing.html", "how-it-works.html", "demo.html", "features.html", "live-demo-1/", "live-demo-2/", "live-demo-3/", "live-demo-4/", "live-demo-5/", "guide.html", "resources.html", "digital-vs-printed-kankotri.html", "inviting-guests-mayra-pithi-phere.html", "marwari-wedding-invitation-website.html", "marwari-kankotri-online.html", "hindi-wedding-invitation.html", "wedding-invitation-website-rsvp.html", "rajasthani-digital-wedding-invitation.html", "videos.html", "free-cards.html", "faq.html", "contact.html", "customize.html",
           "privacy.html", "terms.html"] + [f"design-{i['slug']}.html" for i in CATALOG]
-(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /account.html\nDisallow: /login.html\nDisallow: /admin/\n\nSitemap: {BASE}/sitemap.xml\n")
+(OUT / "robots.txt").write_text(
+    "# Content signals (https://contentsignals.org): search=yes allows search indexing; ai-input=yes allows AI answers\n"
+    "# that use and link to our pages; ai-train=no asks that our content is not used to train AI models.\n"
+    "User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=no\nAllow: /\nDisallow: /account.html\nDisallow: /login.html\nDisallow: /admin/\n\n"
+    f"Sitemap: {BASE}/sitemap.xml\n")
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{BASE}/{p}</loc><lastmod>{TODAY}</lastmod></url>\n" for p in PUBLIC) + "</urlset>\n")
 (OUT / "llms.txt").write_text(f"""# Bfiluxe
@@ -1812,6 +1831,11 @@ PUBLIC = ["", "invitations.html", "pricing.html", "how-it-works.html", "demo.htm
 - Languages: English, Hindi, Marwari + Hindi, bilingual.
 - One free round of changes; spelling fixes always free. Links stay live at least 6 months after the wedding.
 - Contact: WhatsApp/phone {BIZ['phone']}, email {BIZ['email']}, {BIZ['hours']}.
+
+## For AI agents
+- MCP server (read-only: designs, live prices, business details): https://oaosapkkzoynaqpnmvrj.supabase.co/functions/v1/mcp (Streamable HTTP, no login). Server card: {BASE}/.well-known/mcp/server-card.json
+- Every page is available as Markdown: send `Accept: text/markdown`, or add `.md` to the page address (e.g. {BASE}/pricing.md, {BASE}/index.md).
+- [About]({BASE}/about.html): who we are, how we work, where we are
 
 ## Pages
 - [Invitation designs]({BASE}/invitations.html): Royal, Traditional, Elegant and Modern collections
@@ -1846,5 +1870,177 @@ for _f in list(OUT.glob("*.html")) + list(OUT.glob("live-demo-*/index.html")) + 
         _n = _URL.sub(_clean, _t)
         if _n != _t:
             _f.write_text(_n, encoding="utf-8")
+
+# ---------------- Markdown copies for AI agents ----------------
+# Every page also exists as /page.md; .htaccess serves it when a client sends "Accept: text/markdown".
+from html.parser import HTMLParser as _HP
+import html as _html
+
+
+class _MD(_HP):
+    SKIP = {"script", "style", "svg", "noscript", "nav", "form", "button", "select", "textarea", "iframe", "template", "dialog"}
+    BLOCK = {"p", "div", "section", "article", "li", "h1", "h2", "h3", "h4", "h5", "tr", "blockquote", "figure", "header", "aside", "details", "summary", "dd", "dt", "table", "ul", "ol"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out, self.skip, self.href, self.lists, self.cell, self.row = [], 0, [], [], False, []
+
+    def _nl(self, n=1):
+        while len(self.out) and self.out[-1].endswith(" "):
+            self.out[-1] = self.out[-1].rstrip(" ")
+        self.out.append("\n" * n)
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if self.skip or tag in self.SKIP or "hidden" in a or a.get("aria-hidden") == "true" or "sr" in (a.get("class") or "").split():
+            if tag not in ("br", "img", "input", "meta", "link", "hr") and not (self.skip == 0 and tag in ("img",)):
+                self.skip += 1
+            return
+        if tag in ("h1", "h2", "h3", "h4", "h5"):
+            self._nl(2); self.out.append("#" * int(tag[1]) + " ")
+        elif tag in ("ul", "ol"):
+            self.lists.append([tag, 0]); self._nl(1)
+        elif tag == "li":
+            self._nl(1)
+            if self.lists:
+                self.lists[-1][1] += 1
+                kind, n = self.lists[-1]
+                self.out.append("  " * (len(self.lists) - 1) + (f"{n}. " if kind == "ol" else "- "))
+            else:
+                self.out.append("- ")
+        elif tag in ("p", "blockquote", "figure", "details", "summary", "dd", "dt"):
+            self._nl(2)
+        elif tag == "br":
+            self._nl(1)
+        elif tag in ("strong", "b"):
+            self.out.append("**")
+        elif tag in ("em", "i"):
+            pass
+        elif tag == "a":
+            href = a.get("href") or ""
+            if href.startswith("/") and not href.startswith("//"):
+                href = BASE + href
+            elif href and not href.startswith(("http:", "https:", "mailto:", "tel:", "#", "javascript")):
+                href = BASE + "/" + href.lstrip("./")
+            self.href.append(href if href and not href.startswith(("#", "javascript")) else "")
+            if self.href[-1]:
+                self.out.append("[")
+        elif tag == "tr":
+            self.row = []; self._nl(1)
+        elif tag in ("td", "th"):
+            self.cell = True; self.row.append("")
+        elif tag == "img" and a.get("alt"):
+            self.out.append(f"![{a['alt'].strip()}]")
+
+    def handle_endtag(self, tag):
+        if self.skip:
+            if tag not in ("br", "img", "input", "meta", "link", "hr"):
+                self.skip -= 1
+            return
+        if tag in ("h1", "h2", "h3", "h4", "h5"):
+            self._nl(2)
+        elif tag in ("ul", "ol"):
+            if self.lists:
+                self.lists.pop()
+            self._nl(2)
+        elif tag in ("p", "blockquote", "figure", "details", "summary", "dd", "dt", "section", "article", "div"):
+            self._nl(2 if tag in ("p", "blockquote", "section", "article") else 1)
+        elif tag in ("strong", "b"):
+            self.out.append("**")
+        elif tag in ("em", "i"):
+            pass
+        elif tag == "a":
+            h = self.href.pop() if self.href else ""
+            if h:
+                self.out.append(f"]({h}) ")
+        elif tag in ("td", "th"):
+            self.cell = False
+        elif tag == "tr":
+            if self.row:
+                self.out.append("| " + " | ".join(c.strip() for c in self.row) + " |")
+            self.row = []
+
+    def handle_data(self, d):
+        if self.skip:
+            return
+        t = " ".join(d.split())
+        if not t:
+            if d and self.out and not self.out[-1].endswith((" ", "\n")):
+                self.out.append(" ")
+            return
+        if d[:1].isspace() and self.out and not self.out[-1].endswith((" ", "\n", "[", "**", "_")):
+            t = " " + t
+        if d[-1:].isspace():
+            t += " "
+        if self.cell and self.row is not None and self.row != []:
+            self.row[-1] += t
+        else:
+            self.out.append(t)
+
+    def text(self):
+        import re
+        md = "".join(self.out)
+        md = re.sub(r"\*\*\s*\*\*", "", md)
+        md = re.sub(r"\[\s*\]\([^)]*\)", "", md)
+        md = re.sub(r"\) ([,.;:!?])", r")\1", md)
+        md = re.sub(r"[ \t]+\n", "\n", md)
+        md = re.sub(r"\n{3,}", "\n\n", md)
+        return md.strip() + "\n"
+
+
+def _page_md(html_text, url):
+    import re
+    if 'http-equiv="refresh"' in html_text[:600]:
+        return None
+    title = _html.unescape((re.search(r"<title>(.*?)</title>", html_text, re.S) or [None, "Bfiluxe"])[1]).strip()
+    desc = re.search(r'<meta name="description" content="([^"]*)"', html_text)
+    m = re.search(r"<main[^>]*>(.*)</main>", html_text, re.S)
+    body = m.group(1) if m else html_text
+    conv = _MD(); conv.feed(body); conv.close()
+    head = f"---\ntitle: {title}\nurl: {url}\n"
+    if desc:
+        head += f"description: {_html.unescape(desc.group(1))}\n"
+    head += "source: Bfiluxe (https://bfiluxe.com) — Markdown copy of this page for AI agents\n---\n\n"
+    return head + conv.text() + f"\n---\nContact: WhatsApp {BIZ['phone']} · {BIZ['email']} · {BASE}/contact\n"
+
+
+for _f in sorted(OUT.glob("*.html")):
+    _stem = _f.stem
+    _url = BASE + "/" + ("" if _stem == "index" else _stem)
+    _md = _page_md(_f.read_text(encoding="utf-8"), _url)
+    if _md:
+        (OUT / f"{_stem}.md").write_text(_md, encoding="utf-8")
+    elif (OUT / f"{_stem}.md").exists():
+        (OUT / f"{_stem}.md").unlink()
+
+# ---------------- MCP Server Card (SEP-1649) for AI agents ----------------
+import json as _json
+_MCP = "https://oaosapkkzoynaqpnmvrj.supabase.co/functions/v1/mcp"
+(OUT / ".well-known" / "mcp").mkdir(parents=True, exist_ok=True)
+(OUT / ".well-known" / "mcp" / "server-card.json").write_text(_json.dumps({
+    "name": "bfiluxe",
+    "title": "Bfiluxe — digital Marwari wedding invitations",
+    "version": "1.0.0",
+    "description": "Read-only catalogue of Bfiluxe: wedding invitation designs, live package prices in INR, and business details (contact, ordering, payment terms). No login needed.",
+    "serverInfo": {"name": "bfiluxe", "title": "Bfiluxe", "version": "1.0.0"},
+    "protocolVersion": "2025-06-18",
+    "endpoint": _MCP,
+    "url": _MCP,
+    "transport": {"type": "streamable-http", "endpoint": _MCP, "url": _MCP},
+    "remotes": [{"type": "streamable-http", "url": _MCP}],
+    "capabilities": {"tools": {"listChanged": False}},
+    "authentication": {"required": False, "schemes": []},
+    "tools": [
+        {"name": "list_designs", "description": "All invitation designs with collection, package, starting price (INR) and page URL.", "readOnly": True},
+        {"name": "get_design", "description": "One design by slug: description, features, price, live demo and page URLs.", "readOnly": True},
+        {"name": "get_pricing", "description": "Invitation-website and video packages: price, regular price and delivery time.", "readOnly": True},
+        {"name": "get_business_info", "description": "What Bfiluxe offers, location, contact, ordering, payment terms and policies.", "readOnly": True},
+    ],
+    "provider": {"name": "Bfiluxe", "url": BASE + "/", "contact": BIZ["email"]},
+    "homepage": BASE + "/",
+    "documentation": BASE + "/llms.txt",
+    "iconUrl": BASE + "/img/icon-512.png",
+    "license": "Content © Bfiluxe. Search and AI answers allowed with a link; AI training not allowed (see robots.txt Content-Signal).",
+}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 print("built", sorted(p.name for p in OUT.glob("*.html")))
