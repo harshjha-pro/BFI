@@ -1,4 +1,7 @@
+# Content signals (https://contentsignals.org): search=yes allows search indexing; ai-input=yes allows AI answers
+# that use and link to our pages; ai-train=no asks that our content is not used to train AI models.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Disallow: /account.html
 Disallow: /login.html

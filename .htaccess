@@ -19,6 +19,12 @@ RewriteRule ^ /%1 [R=301,L,NE]
 # 2) /pricing/ -> /pricing (folders such as /live-demo-1/ are left alone)
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^([a-z0-9-]+)/$ /$1 [R=301,L]
+# Markdown for AI agents: "Accept: text/markdown" gets the page's Markdown copy (/pricing -> pricing.md)
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteRule ^(index\.html)?$ index.md [L]
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteCond %{REQUEST_FILENAME}.md -f
+RewriteRule ^([a-z0-9-]+)$ $1.md [L]
 # 3) serve /pricing from pricing.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
@@ -30,6 +36,14 @@ RedirectMatch 404 /\.git
 RedirectMatch 404 /README\.md$
 
 <IfModule mod_headers.c>
+  # Agents: every page links to llms.txt and the MCP server card; pages vary by Accept (HTML or Markdown)
+  <FilesMatch "\.(html|md)$">
+    Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\""
+    Header append Vary Accept
+  </FilesMatch>
+  <Files "server-card.json">
+    Header set Access-Control-Allow-Origin "*"
+  </Files>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
@@ -44,6 +58,8 @@ RedirectMatch 404 /README\.md$
 </IfModule>
 
 AddType text/vcard .vcf
+AddType "text/markdown; charset=utf-8" .md
+AddType "application/json; charset=utf-8" .json
 AddType application/manifest+json .webmanifest
 AddType image/webp .webp
 
