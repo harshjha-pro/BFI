@@ -7,7 +7,7 @@ source: Bfiluxe (https://bfiluxe.com) — Markdown copy of this page for AI agen
 
 # Terms of Service
 
-Last updated 08 December 2026
+Last updated 10 December 2026
 
 ## Orders and payment
 
@@ -27,7 +27,7 @@ Please check every name, date, time and venue in the preview before approving. A
 
 ## Cancellations and refunds
 
-If you cancel before we share the first preview, we refund the advance minus any work already done. After the first preview, the advance is not refundable.
+If you cancel before we share the first preview, we refund the advance minus any work already done. After the first preview, the advance is not refundable. Full details are in our [refund and cancellation policy](https://bfiluxe.com/refunds).
 
 ## Your content
 
