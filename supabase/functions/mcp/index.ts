@@ -21,7 +21,7 @@ const BUSINESS = {
   link_validity: "Invitation links stay live through the wedding and at least 6 months after.",
   how_to_order: `Choose a design at ${SITE}/invitations, then start at ${SITE}/customize or message on WhatsApp https://wa.me/918949509745.`,
   social: { instagram: "https://www.instagram.com/bfiluxe.studio/", pinterest: "https://in.pinterest.com/hellobfiluxe/" },
-  pages: { pricing: `${SITE}/pricing`, designs: `${SITE}/invitations`, videos: `${SITE}/videos`, how_it_works: `${SITE}/how-it-works`, faq: `${SITE}/faq`, contact: `${SITE}/contact`, about: `${SITE}/about`, llms_txt: `${SITE}/llms.txt` },
+  pages: { pricing: `${SITE}/pricing`, designs: `${SITE}/invitations`, videos: `${SITE}/videos`, how_it_works: `${SITE}/how-it-works`, faq: `${SITE}/faq`, contact: `${SITE}/contact`, privacy: `${SITE}/privacy`, refunds: `${SITE}/refunds`, terms: `${SITE}/terms`, llms_txt: `${SITE}/llms.txt` },
 };
 
 const TOOLS = [

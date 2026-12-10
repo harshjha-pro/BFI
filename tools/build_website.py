@@ -272,11 +272,11 @@ def footer():
     <div class="ftr-brand"><a href="index.html" class="ftr-logo" aria-label="Bfiluxe, home"><img class="brand-el" src="img/elephant.webp" alt="" width="40" height="30"><span class="wordmark">BFILUXE</span></a>
       <p>Invitations made extraordinary. Digital Marwari wedding invitations, invitation websites and videos, rooted in family tradition.</p>
       <div class="ftr-social" data-social aria-label="Bfiluxe on social media"><a data-wa aria-label="WhatsApp" title="WhatsApp">{WA}</a></div></div>
-    <div><h4>Explore</h4><ul><li><a href="invitations.html">Invitations</a></li><li><a href="videos.html">Invitation videos</a></li><li><a href="how-it-works.html">How It Works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About us</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h4>Explore</h4><ul><li><a href="invitations.html">Invitations</a></li><li><a href="videos.html">Invitation videos</a></li><li><a href="how-it-works.html">How It Works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="contact.html">Contact</a></li></ul></div>
     <div><h4>Resources</h4><ul><li><a href="features.html">Features</a></li><li><a href="resources.html">Guides</a></li><li><a href="faq.html">FAQ</a></li><li><a href="free-cards.html">Free card maker</a></li><li><a href="login.html">My account</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a data-wa>WhatsApp {BIZ["phone"]}</a></li><li><a href="tel:{BIZ["tel"]}">Call {BIZ["phone"]}</a></li><li><a href="mailto:{BIZ["email"]}">{BIZ["email"]}</a></li><li>{BIZ["city"]}, {BIZ["region"]}, India</li><li>{BIZ["hours"]}</li><li><a href="bfi-contact.vcf" download>Save our contact card</a></li></ul></div>
   </div>
-  <div class="ftr-bot"><span>© <span data-year></span> Bfiluxe</span><span><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span></div>
+  <div class="ftr-bot"><span>© <span data-year></span> Bfiluxe</span><span><a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="refunds.html">Refunds</a> · <a href="terms.html">Terms</a></span></div>
 </div></footer>'''
 
 
@@ -397,7 +397,7 @@ def hero_parts(slug):
         art = (f'<div class="ritpic"><img src="{I_("ritual-baraat.jpg")}" alt="Miniature-style painting of a baraat procession" width="1000" height="666">'
                + "".join(f'<span class="rchip" style="--i:{k}">{t}</span>' for k, t in enumerate(["Mayra · family", "Pithi · family", "Phere · everyone"])) + '</div>')
         return "ritpic", "", art, ""
-    word = {"privacy": "PRIVACY", "terms": "TERMS", "account": "ACCOUNT"}.get(slug, "Bfiluxe")
+    word = {"privacy": "PRIVACY", "terms": "TERMS", "refunds": "REFUNDS", "account": "ACCOUNT"}.get(slug, "Bfiluxe")
     art = (f'<div class="seal"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ring-{slug}" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>'
            f'<text><textPath href="#ring-{slug}">BFILUXE · INVITATIONS MADE EXTRAORDINARY · {word} · TRUST · </textPath></text></svg><img class="seal-el" src="img/elephant.webp" alt="" width="200" height="150"></div>')
     return "pseal", "", art, ""
@@ -440,6 +440,7 @@ DESCS = {
     "features": "Every feature of a Bfiluxe digital wedding invitation in plain words: family names, every function with maps, Hindi wording, music, RSVP, QR code and sharing.",
     "free-cards": "Make a free invitation card for a birthday, Griha Pravesh, Godh Bharai, puja, Diwali and more. 16 templates, live preview, PNG, JPG or PDF. No sign-up.",
     "privacy": "How Bfiluxe collects, uses, stores and protects your enquiry details, account data and the information shown on your wedding invitation.",
+    "refunds": "When you can cancel a Bfiluxe invitation order, what we refund, which changes are included and how refunds are paid.",
     "terms": "Terms for Bfiluxe digital wedding invitations: orders, payment in two parts, delivery times, rounds of changes, refunds and how long invitation links stay live.",
 }
 for _k, _v in {**TITLES, **DESCS}.items():
@@ -447,8 +448,8 @@ for _k, _v in {**TITLES, **DESCS}.items():
 PAGE_TYPE = {"about": "AboutPage", "contact": "ContactPage", "resources": "CollectionPage"}
 
 
-NO_CTA_RIBBON = {"index", "404", "customize", "login", "account", "privacy", "terms", "demo", "invitation", "videos"}
-NO_CTA = {"index", "404", "contact", "customize", "login", "account", "privacy", "terms", "demo", "free-cards", "invitation"}
+NO_CTA_RIBBON = {"index", "404", "customize", "login", "account", "privacy", "terms", "refunds", "demo", "invitation", "videos"}
+NO_CTA = {"index", "404", "contact", "customize", "login", "account", "privacy", "terms", "refunds", "demo", "free-cards", "invitation"}
 
 
 def page(slug, title, desc, body, active=None, bar=True, ld=None, index=True, og_image=None, chrome=True, path=None):
@@ -1371,21 +1372,73 @@ page("account", "My Account · Bfiluxe", "Your saved invitations, favourites and
 # ---------------- Legal ----------------
 PRIV = f'''<section class="phead"><div class="wrap"><h1>Privacy Policy</h1><p class="lead">Last updated {date.today().strftime("%d %B %Y")}</p></div></section>
 <article class="sec guide"><div class="wrap narrow legal">
-<p>Bfiluxe ("Bfiluxe", "we") respects your privacy. This policy explains what we collect and why.</p>
-<h2>What we collect</h2><ul><li>Details you send in enquiry and customize forms: names, phone, email, wedding date, city, functions, venues and messages.</li><li>Account details if you create an account: name, email, phone, saved drafts, favourites and reviews.</li><li>Basic technical data needed to run the website securely.</li></ul>
-<h2>How we use it</h2><ul><li>To reply to your enquiry and make your invitation.</li><li>To contact you on WhatsApp, phone or email about your order.</li><li>We never sell your data and never use it for unrelated advertising.</li></ul>
-<h2>Your invitation</h2><p>Your invitation is published at a private link. Anyone you share the link with can open it. Ask us at any time to take it down.</p>
-<h2>Storage</h2><p>Data is stored with our hosting providers (Supabase for accounts and enquiries, Hostinger for the website) using encrypted connections. Only you and the Bfiluxe team can see your enquiries and drafts.</p>
-<h2>Your choices</h2><p>Ask us to view, correct or delete your data by writing to <a href="mailto:{BIZ["email"]}">{BIZ["email"]}</a> or WhatsApp {BIZ["phone"]}.</p>
+<p>This policy explains what personal data Bfiluxe collects when you use bfiluxe.com, order an invitation or talk to us, why we collect it, and the choices you have. We follow India's Digital Personal Data Protection Act, 2023.</p>
+<h2>1. Who is responsible for your data</h2><p>Bfiluxe, a digital wedding invitation studio in {BIZ["city"]}, {BIZ["region"]}, India, decides how your data is used. Contact: <a href="mailto:{BIZ["email"]}">{BIZ["email"]}</a> · WhatsApp or call {BIZ["phone"]}.</p>
+<h2>2. What we collect</h2>
+<ul><li><strong>Enquiries and orders:</strong> your name, phone number, email, wedding date and city, the functions and venues, your package choice and your message.</li>
+<li><strong>Invitation content:</strong> the names of the couple, parents, grandparents and other family members, function times and places, and any photos or wording you send us to put on the invitation.</li>
+<li><strong>Your account:</strong> if you sign up, your name, email, phone (if you add it), saved drafts, favourite designs and any review you write. If you sign in with Google, Google shares your name, email address and profile picture with us. We never see your Google password.</li>
+<li><strong>Website use:</strong> simple page-visit events (which page and button, with a random visit number that ends when you close the tab). We do not use advertising cookies or tracking pixels.</li>
+<li><strong>Messages:</strong> what you send us on WhatsApp, email or phone.</li></ul>
+<h2>3. Why we use it</h2>
+<ul><li>To reply to your enquiry, make your invitation, share previews and deliver the final link.</li>
+<li>To run your account, keep your drafts and let you sign in securely.</li>
+<li>To take payment and keep the accounting records the law requires.</li>
+<li>To keep the website safe, stop misuse and fix problems.</li>
+<li>To understand which pages help families, so we can improve the site.</li></ul>
+<p>We never sell your data, and we never use it for unrelated advertising.</p>
+<h2>4. Our legal basis</h2><p>We use your data with your consent, which you give when you send an enquiry, create an account or ask us to make an invitation, and for legitimate uses the law allows, such as keeping records required by tax law. You can withdraw consent at any time (see section 7). Withdrawing does not undo what we did before, and we may then be unable to finish an order.</p>
+<h2>5. How long we keep it</h2>
+<ul><li>Enquiries that do not become orders: until the question is answered and for up to 12 months after, unless you ask us to delete them sooner.</li>
+<li>Orders and invoices: for as long as Indian tax law requires.</li>
+<li>Your invitation link: live through the wedding and for at least 6 months after. Ask us at any time to take it down.</li>
+<li>Your account: until you ask us to delete it.</li></ul>
+<h2>6. Who we share it with</h2><p>Only with services that help us run Bfiluxe, and only what each one needs:</p>
+<ul><li><strong>Supabase</strong> stores accounts, enquiries, drafts and reviews.</li>
+<li><strong>Hostinger</strong> hosts the website.</li>
+<li><strong>Google</strong> handles "Sign in with Google" if you choose it.</li>
+<li><strong>WhatsApp (Meta)</strong> carries the messages you send us there.</li>
+<li><strong>Your bank or UPI app</strong> handles payments. We do not take card payments on the website and never see your card or UPI PIN.</li></ul>
+<p>We also share data when the law requires it. Your invitation itself can be opened by anyone you share its link with.</p>
+<h2>7. Your rights</h2><p>You can ask us to:</p>
+<ul><li>tell you what data we hold about you and how we use it;</li>
+<li>correct, complete or update it;</li>
+<li>delete it, or take your invitation offline;</li>
+<li>withdraw your consent;</li>
+<li>name someone who can use these rights for you if you cannot.</li></ul>
+<p>Write to <a href="mailto:{BIZ["email"]}">{BIZ["email"]}</a> or WhatsApp {BIZ["phone"]}. We may ask you to confirm who you are first. You can also change your name and phone yourself on the <a href="account.html">My Account</a> page.</p>
+<h2>8. Complaints</h2><p>If you are unhappy with how we handle your data, contact us first at <a href="mailto:{BIZ["email"]}">{BIZ["email"]}</a> and we will try to fix it quickly. If we do not resolve it, you can complain to the Data Protection Board of India.</p>
+<h2>9. Security</h2><p>All pages and data travel over encrypted (HTTPS) connections. Your account data is protected so that only you and the Bfiluxe team can see your enquiries and drafts, and our admin panel needs two-step sign-in. No system is perfectly secure, so please keep your own password private. If a breach affects your data, we will tell you as the law requires.</p>
+<h2>10. Data stored outside India</h2><p>Some of our service providers may store or process data on servers outside India. We only use providers that protect data with strong security, and we follow any restrictions the Government of India places on such transfers.</p>
+<h2>11. Children</h2><p>Our services are for adults planning a wedding. If an invitation names children of the family, we use those names only on that invitation.</p>
+<h2>12. Changes to this policy</h2><p>We may update this policy when our services or the law change. The date at the top shows the latest version. If a change is important, we will say so on the website.</p>
 </div></article>'''
-page("privacy", "Privacy Policy · Bfiluxe", "How Bfiluxe collects, uses and protects your information.", PRIV, None)
+page("privacy", "Privacy Policy · Bfiluxe", "How Bfiluxe collects, uses, shares and protects your personal data, how long we keep it and your rights under India's DPDP Act.", PRIV, None)
+
+REFUNDS = f'''<section class="phead"><div class="wrap"><h1>Refund &amp; Cancellation Policy</h1><p class="lead">Last updated {date.today().strftime("%d %B %Y")}</p></div></section>
+<article class="sec guide"><div class="wrap narrow legal">
+<p>Every Bfiluxe invitation is a digital product made by hand for one family, so there is nothing to send back. This page explains when you can cancel, what we refund and how changes work.</p>
+<h2>1. How payment works</h2><p>You pay 50% to start. We begin work only after this advance. You pay the balance after you approve the final invitation, before we share the final link. Prices are on the <a href="pricing.html">pricing page</a>.</p>
+<h2>2. Cancelling before the first preview</h2><p>If you cancel before we share the first preview, we refund your advance minus the value of any work already done. We tell you that amount before we refund.</p>
+<h2>3. Cancelling after the first preview</h2><p>Once we have shared the first preview, your design has been made and the advance is not refundable. You do not pay the balance unless you approve the invitation.</p>
+<h2>4. After approval</h2><p>Once you approve the invitation and the final link is shared, the order is complete and payments are not refundable.</p>
+<h2>5. Changes included in your package</h2>
+<ul><li>One round of changes is included in every package. After the first preview, send all your changes together in one message and we apply them.</li>
+<li>Spelling and name corrections are always free, even after approval.</li>
+<li>Further rounds, a different design after approval, or extra pages are quoted before we make them. You decide before you pay anything extra.</li></ul>
+<h2>6. Updating details before the wedding</h2><p>If a time, venue or detail changes before the wedding, tell us on WhatsApp and we update your live link. Small corrections are free. Larger changes are quoted first.</p>
+<h2>7. If we cannot deliver</h2><p>If we cannot deliver your invitation by the agreed date for a reason on our side, you can choose a new date or cancel. If you cancel for this reason, we refund all your payments in full.</p>
+<h2>8. How refunds are paid</h2><p>Refunds go back to the same UPI ID or bank account you paid from, within 7 working days of our confirmation.</p>
+<h2>9. Contact us</h2><p>To cancel or ask about a refund, write to <a href="mailto:{BIZ["email"]}">{BIZ["email"]}</a> or WhatsApp {BIZ["phone"]} with your name and wedding date. See also our <a href="terms.html">terms of service</a>.</p>
+</div></article>'''
+page("refunds", "Refund & Cancellation Policy · Bfiluxe", "When you can cancel a Bfiluxe invitation order, what we refund, included changes and how refunds are paid.", REFUNDS, None)
 TERMS = f'''<section class="phead"><div class="wrap"><h1>Terms of Service</h1><p class="lead">Last updated {date.today().strftime("%d %B %Y")}</p></div></section>
 <article class="sec guide"><div class="wrap narrow legal">
 <h2>Orders and payment</h2><p>Package prices are shown on the <a href="pricing.html">pricing page</a> and each design page. Work starts after a 50% advance; the balance is due after you approve the final invitation and before the final link is shared.</p>
 <h2>Delivery</h2><p>Delivery times (3–5, 7–14 or 15–21 working days) start once we have your complete details. We tell you in advance if a date is not possible.</p>
 <h2>Changes</h2><p>One round of changes is included in every package: after the first preview, send all your changes together in one message and we apply them. Spelling and name corrections are always free. Further rounds, a different design after approval, or extra pages are quoted before we make them.</p>
 <h2>Your responsibilities</h2><p>Please check every name, date, time and venue in the preview before approving. After approval, we are not responsible for details you supplied incorrectly, though we will still correct spellings for free.</p>
-<h2>Cancellations and refunds</h2><p>If you cancel before we share the first preview, we refund the advance minus any work already done. After the first preview, the advance is not refundable.</p>
+<h2>Cancellations and refunds</h2><p>If you cancel before we share the first preview, we refund the advance minus any work already done. After the first preview, the advance is not refundable. Full details are in our <a href="refunds.html">refund and cancellation policy</a>.</p>
 <h2>Your content</h2><p>You confirm you have the right to use the names, photos and music you send. We may show a design in our portfolio only with your permission and never with your personal details.</p>
 <h2>Link availability</h2><p>Invitation links stay live through the wedding and for at least 6 months after.</p>
 <h2>Contact</h2><p><a href="mailto:{BIZ["email"]}">{BIZ["email"]}</a> · WhatsApp {BIZ["phone"]}</p>
@@ -1438,17 +1491,11 @@ page("faq", "FAQ: Digital Marwari Wedding Invitations, Kankotri, RSVP & Pricing 
 
 
 # ---------------- Our Work was removed (13 Nov 2026): old addresses forward to the invitations ----------------
-ABOUT = f'''<section class="phead"><div class="wrap"><h1>About Bfiluxe</h1><p class="lead">A Jaipur studio making digital Marwari wedding invitations, set by hand for every family.</p></div></section>
-<article class="sec guide"><div class="wrap narrow legal">
-<h2>What we make</h2><p>Bfiluxe makes <a href="invitations.html">invitation websites</a> and <a href="videos.html">invitation videos</a> for Marwari and Rajasthani weddings. One link carries every function, from Ganesh Sthapana and Mayra to Phere and the reception, with the elders' names, a map for each venue, music and RSVP, ready to share on WhatsApp.</p>
-<h2>How we work</h2><ul><li>You choose a design and share your details online or on WhatsApp, in English, Hindi or both.</li><li>We set your invitation by hand and send a private preview to check.</li><li>You pay 50% to start and the rest only after you approve. One round of changes is included, and spelling fixes are always free.</li><li>Your link stays live through the wedding and for at least six months after.</li></ul>
-<h2>Where we are</h2><p>Our studio is in {BIZ["city"]}, {BIZ["region"]}, India. We work online, so families anywhere in India or abroad can order without travelling. We reply on WhatsApp {BIZ["hours"]}.</p>
-<h2>Contact</h2><p>WhatsApp or call <a href="tel:{BIZ["tel"]}">{BIZ["phone"]}</a>, email <a href="mailto:{BIZ["email"]}">{BIZ["email"]}</a>, or use the <a href="contact.html">contact page</a>. Follow our work on <a href="https://www.instagram.com/bfiluxe.studio/" rel="me noopener" target="_blank">Instagram</a> and <a href="https://in.pinterest.com/hellobfiluxe/" rel="me noopener" target="_blank">Pinterest</a>.</p>
-<h2>Policies</h2><p>Read our <a href="pricing.html">pricing</a>, <a href="terms.html">terms of service</a> and <a href="privacy.html">privacy policy</a>.</p>
-</div></article>'''
-page("about", "About Bfiluxe · Digital Marwari Wedding Invitations from Jaipur",
-     "Bfiluxe is a Jaipur studio making digital Marwari wedding invitation websites and videos, set by hand, shared on WhatsApp.",
-     ABOUT, None, ld=[ORG_LD])
+# About page removed again (10 Dec 2026, owner's request): about.html forwards to the homepage
+(OUT / "about.html").write_text(f'''<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=/"><link rel="canonical" href="{BASE}/"><title>Bfiluxe</title></head>
+<body><p><a href="/">Go to the Bfiluxe homepage</a></p></body></html>
+''')
 for _old in ("work", "work-mahi-ayush", "work-chittorgarh-engagement"):
     (OUT / f"{_old}.html").write_text(f'''<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0; url=invitations.html"><link rel="canonical" href="{BASE}/invitations.html"><title>Invitations · Bfiluxe</title></head>
@@ -1812,8 +1859,8 @@ page("resources", "Marwari Wedding Invitation Guides & Resources | Bfiluxe", "Fr
 
 LIVE_LLMS = ", ".join(f"[{t}]({BASE}/live-demo-{n}/) ({m})" for n, t, c, m, d in LIVE)
 # ---------------- robots, sitemap, llms.txt, vCard ----------------
-PUBLIC = ["", "about.html", "invitations.html", "pricing.html", "how-it-works.html", "demo.html", "features.html", "live-demo-1/", "live-demo-2/", "live-demo-3/", "live-demo-4/", "live-demo-5/", "guide.html", "resources.html", "digital-vs-printed-kankotri.html", "inviting-guests-mayra-pithi-phere.html", "marwari-wedding-invitation-website.html", "marwari-kankotri-online.html", "hindi-wedding-invitation.html", "wedding-invitation-website-rsvp.html", "rajasthani-digital-wedding-invitation.html", "videos.html", "free-cards.html", "faq.html", "contact.html", "customize.html",
-          "privacy.html", "terms.html"] + [f"design-{i['slug']}.html" for i in CATALOG]
+PUBLIC = ["", "invitations.html", "pricing.html", "how-it-works.html", "demo.html", "features.html", "live-demo-1/", "live-demo-2/", "live-demo-3/", "live-demo-4/", "live-demo-5/", "guide.html", "resources.html", "digital-vs-printed-kankotri.html", "inviting-guests-mayra-pithi-phere.html", "marwari-wedding-invitation-website.html", "marwari-kankotri-online.html", "hindi-wedding-invitation.html", "wedding-invitation-website-rsvp.html", "rajasthani-digital-wedding-invitation.html", "videos.html", "free-cards.html", "faq.html", "contact.html", "customize.html",
+          "privacy.html", "refunds.html", "terms.html"] + [f"design-{i['slug']}.html" for i in CATALOG]
 (OUT / "robots.txt").write_text(
     "# Content signals (https://contentsignals.org): search=yes allows search indexing; ai-input=yes allows AI answers\n"
     "# that use and link to our pages; ai-train=no asks that our content is not used to train AI models.\n"
@@ -1835,7 +1882,7 @@ PUBLIC = ["", "about.html", "invitations.html", "pricing.html", "how-it-works.ht
 ## For AI agents
 - MCP server (read-only: designs, live prices, business details): https://oaosapkkzoynaqpnmvrj.supabase.co/functions/v1/mcp (Streamable HTTP, no login). Server card: {BASE}/.well-known/mcp/server-card.json
 - Every page is available as Markdown: send `Accept: text/markdown`, or add `.md` to the page address (e.g. {BASE}/pricing.md, {BASE}/index.md).
-- [About]({BASE}/about.html): who we are, how we work, where we are
+- Policies: [Privacy]({BASE}/privacy), [Refunds and cancellations]({BASE}/refunds), [Terms]({BASE}/terms)
 
 ## Pages
 - [Invitation designs]({BASE}/invitations.html): Royal, Traditional, Elegant and Modern collections
