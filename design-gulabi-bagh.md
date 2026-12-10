@@ -55,7 +55,7 @@ See everything included
 
 Set by handOne round of changesBalance after you approve
 
-[Live demo](https://bfiluxe.com/demo?design=gulabi-bagh) Ask on WhatsApp
+[Live demo](https://bfiluxe.com/invite/gulabi-bagh/) Ask on WhatsApp
 
 1. **Details received**Names, functions, venues
 2. **Design & preview**A private link to check
@@ -110,7 +110,7 @@ Golden palace and lanterns on deep maroon
 Best for: Grand traditional weddings
 
 Luxuryfrom **₹24,999**
-[Live demo](https://bfiluxe.com/demo?design=rajwada-royale) [View design](https://bfiluxe.com/design-rajwada-royale)
+[Live demo](https://bfiluxe.com/invite/rajwada-royale/) [View design](https://bfiluxe.com/design-rajwada-royale)
 
 [Traditional ![Gulmohar Classic invitation: Roses and marigolds on ivory]Wedding InvitationPriya & Rohan
 ](https://bfiluxe.com/design-gulmohar-classic)
