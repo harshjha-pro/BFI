@@ -43,7 +43,7 @@ See everything included
 
 Set by handOne round of changesBalance after you approve
 
-[Live demo](https://bfiluxe.com/demo?design=rajwada-royale) Ask on WhatsApp
+[Live demo](https://bfiluxe.com/invite/rajwada-royale/) Ask on WhatsApp
 
 1. **Details received**Names, functions, venues
 2. **Design & preview**A private link to check
@@ -122,7 +122,7 @@ Blush peonies and fine gold
 Best for: Romantic day weddings
 
 Premiumfrom **₹8,999**
-[Live demo](https://bfiluxe.com/demo?design=gulabi-bagh) [View design](https://bfiluxe.com/design-gulabi-bagh)
+[Live demo](https://bfiluxe.com/invite/gulabi-bagh/) [View design](https://bfiluxe.com/design-gulabi-bagh)
 
 Inside your invitationReal screens from a live demo
 

@@ -110,7 +110,7 @@ Golden palace and lanterns on deep maroon
 Best for: Grand traditional weddings
 
 Luxuryfrom **₹24,999**
-[Live demo](https://bfiluxe.com/demo?design=rajwada-royale) [View design](https://bfiluxe.com/design-rajwada-royale)
+[Live demo](https://bfiluxe.com/invite/rajwada-royale/) [View design](https://bfiluxe.com/design-rajwada-royale)
 
 [Elegant ![Gulabi Bagh invitation: Blush peonies and fine gold]Wedding InvitationPriya & Rohan
 ](https://bfiluxe.com/design-gulabi-bagh)
@@ -122,7 +122,7 @@ Blush peonies and fine gold
 Best for: Romantic day weddings
 
 Premiumfrom **₹8,999**
-[Live demo](https://bfiluxe.com/demo?design=gulabi-bagh) [View design](https://bfiluxe.com/design-gulabi-bagh)
+[Live demo](https://bfiluxe.com/invite/gulabi-bagh/) [View design](https://bfiluxe.com/design-gulabi-bagh)
 
 [Modern ![Mor Pankh invitation: Peacock on emerald green]Wedding InvitationPriya & Rohan
 ](https://bfiluxe.com/design-mor-pankh)

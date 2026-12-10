@@ -33,7 +33,7 @@ CollectionEvery design is personalised for your family by our team
 
 Golden palace and lanterns on deep maroon
 
-From **₹24,999**[Live demo](https://bfiluxe.com/demo?design=rajwada-royale)
+From **₹24,999**[Live demo](https://bfiluxe.com/invite/rajwada-royale/)
 
 [ Floral Wedding InvitationPriya & Rohan
 ](https://bfiluxe.com/design-gulmohar-classic)
@@ -51,7 +51,7 @@ From **₹8,999**[Live demo](https://bfiluxe.com/demo?design=gulmohar-classic)
 
 Blush peonies and fine gold
 
-From **₹8,999**[Live demo](https://bfiluxe.com/demo?design=gulabi-bagh)
+From **₹8,999**[Live demo](https://bfiluxe.com/invite/gulabi-bagh/)
 
 [ Modern Wedding InvitationPriya & Rohan
 ](https://bfiluxe.com/design-mor-pankh)

@@ -11,6 +11,7 @@
 
 ## For AI agents
 - MCP server (read-only: designs, live prices, business details): https://oaosapkkzoynaqpnmvrj.supabase.co/functions/v1/mcp (Streamable HTTP, no login). Server card: https://bfiluxe.com/.well-known/mcp/server-card.json
+- Live illustrated sample invitations (fictional names): [Rajwada Royale](https://bfiluxe.com/invite/rajwada-royale/), [Gulabi Bagh](https://bfiluxe.com/invite/gulabi-bagh/)
 - Every page is available as Markdown: send `Accept: text/markdown`, or add `.md` to the page address (e.g. https://bfiluxe.com/pricing.md, https://bfiluxe.com/index.md).
 - Policies: [Privacy](https://bfiluxe.com/privacy), [Refunds and cancellations](https://bfiluxe.com/refunds), [Terms](https://bfiluxe.com/terms)
 
