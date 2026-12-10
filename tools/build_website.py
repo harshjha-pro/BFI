@@ -55,6 +55,9 @@ CATALOG = [
 ]
 CATALOG = [dict(slug=s, name=n, collection=c, tier=t, price=p, tagline=tg, desc=d, features=f, image=f"cover-{s}.webp")
            for s, n, c, t, p, tg, d, f in CATALOG]
+INVITE_LIVE = {"rajwada-royale", "gulabi-bagh"}  # redesigned illustrated invitations at /invite/<slug>/ (tools/build_invites.py)
+def demo_href(slug):
+    return f"invite/{slug}/" if slug in INVITE_LIVE else f"demo.html?design={slug}"
 COLL = {"royal": "Royal", "traditional": "Traditional", "elegant": "Elegant", "modern": "Modern"}
 TAGS = {"rajwada-royale": "royal luxury rajasthani", "gulmohar-classic": "traditional floral rajasthani", "gulabi-bagh": "elegant floral",
         "mor-pankh": "modern rajasthani", "neel-mahal": "royal luxury modern", "gajraj-swagat": "traditional rajasthani",
@@ -64,8 +67,8 @@ BEST = {"rajwada-royale": "Grand traditional weddings", "gulmohar-classic": "Cla
         "sheesh-mahal": "Palace & destination weddings", "chhatri": "Intimate, minimal weddings"}
 FILTERS = [("all", "All"), ("royal", "Royal"), ("traditional", "Traditional"), ("elegant", "Elegant"), ("modern", "Modern"),
            ("floral", "Floral"), ("minimal", "Minimal"), ("luxury", "Luxury"), ("rajasthani", "Rajasthani")]
-DARK = {"rajwada-royale", "mor-pankh", "neel-mahal", "sheesh-mahal"}
-INSET = {"rajwada-royale": "47% 14% 18% 14%", "gulmohar-classic": "40% 16% 22% 16%", "gulabi-bagh": "41% 14% 22% 14%", "mor-pankh": "16% 38% 32% 10%", "neel-mahal": "44% 14% 23% 14%", "gajraj-swagat": "15% 14% 50% 14%", "sheesh-mahal": "49% 14% 17% 14%", "chhatri": "36% 14% 12% 14%"}
+DARK = {"mor-pankh", "neel-mahal", "sheesh-mahal"}
+INSET = {"rajwada-royale": "19% 21% 42% 21%", "gulmohar-classic": "40% 16% 22% 16%", "gulabi-bagh": "23% 21% 30% 21%", "mor-pankh": "16% 38% 32% 10%", "neel-mahal": "44% 14% 23% 14%", "gajraj-swagat": "15% 14% 50% 14%", "sheesh-mahal": "49% 14% 17% 14%", "chhatri": "36% 14% 12% 14%"}
 
 
 def invite_text(inv, full=True, names=("Priya", "Rohan"), date="Saturday, 14 February", venue="Rambagh Gardens, Jaipur"):
@@ -548,7 +551,7 @@ def card(inv):
     <div class="card-body"><h3><a href="design-{inv["slug"]}.html">{inv["name"]}</a></h3>
       <p class="card-desc">{inv["tagline"]}</p><p class="card-best">Best for: {BEST[inv["slug"]]}</p>
       <div class="card-meta"><span>{inv["tier"]}</span><span>from <b>{inr(inv["price"])}</b></span></div>
-      <div class="card-acts"><a class="btn btn-sm btn-outline" href="demo.html?design={inv["slug"]}">Live demo</a><a class="btn btn-sm btn-primary" href="design-{inv["slug"]}.html">View design</a></div></div></article>'''
+      <div class="card-acts"><a class="btn btn-sm btn-outline" href="{demo_href(inv["slug"])}">Live demo</a><a class="btn btn-sm btn-primary" href="design-{inv["slug"]}.html">View design</a></div></div></article>'''
 
 
 def package_cards(compact=False):
@@ -600,7 +603,7 @@ def prod_card(inv):
   <button class="fav" data-fav="{inv["slug"]}" aria-pressed="false" aria-label="Save {inv["name"]} to favourites">{icon(I["heart"])}</button>
   <h3><a href="design-{inv["slug"]}.html">{inv["name"]}</a></h3>
   <p class="h-prod-desc">{inv["tagline"]}</p>
-  <p class="h-prod-meta"><span>From <b data-dp="{inv["slug"]}" data-tier="{inv["tier"]}">{inr(inv["price"])}</b></span><a href="demo.html?design={inv["slug"]}">Live demo</a></p>
+  <p class="h-prod-meta"><span>From <b data-dp="{inv["slug"]}" data-tier="{inv["tier"]}">{inr(inv["price"])}</b></span><a href="{demo_href(inv["slug"])}">Live demo</a></p>
 </article>"""
 
 
@@ -953,7 +956,7 @@ for inv in CATALOG:
       <div class="pp" role="radiogroup" aria-label="Choose your package">{plan_pick(inv)}</div>
       <a class="btn btn-primary btn-block d-cta" data-plan-cta data-design="{inv["slug"]}" href="customize.html?design={inv["slug"]}&amp;tier={plan_opts(inv)[0][0]}">Continue with <span data-plan-label>{plan_opts(inv)[0][0]} · {inr(plan_opts(inv)[0][1])}</span> {icon(I["arrow"])}</a>
       <p class="d-ticks d-ticks-c"><span>Set by hand</span><span>One round of changes</span><span>Balance after you approve</span></p>
-      <div class="d-links"><a href="demo.html?design={inv["slug"]}" data-track="detail_demo">{icon(I["eye"])} Live demo</a><a data-wa="Namaste Bfiluxe 🙏 I'd like to know more about the {inv["name"]} invitation.">{WA} Ask on WhatsApp</a><button class="linkbtn" id="ask">Ask a question</button></div>
+      <div class="d-links"><a href="{demo_href(inv["slug"])}" data-track="detail_demo">{icon(I["eye"])} Live demo</a><a data-wa="Namaste Bfiluxe 🙏 I'd like to know more about the {inv["name"]} invitation.">{WA} Ask on WhatsApp</a><button class="linkbtn" id="ask">Ask a question</button></div>
       <div class="d-time"><ol><li><b>Details received</b><small>Names, functions, venues</small></li><li><b>Design &amp; preview</b><small>A private link to check</small></li><li><b>Ready</b><small>{days}</small></li></ol>
         <p>Counted from when we have your complete details and the 50% advance.</p></div>
       <div class="d-card"><p class="eyebrow">Made by hand, only for you</p><h3>This is your invitation</h3>
@@ -1859,7 +1862,7 @@ page("resources", "Marwari Wedding Invitation Guides & Resources | Bfiluxe", "Fr
 
 LIVE_LLMS = ", ".join(f"[{t}]({BASE}/live-demo-{n}/) ({m})" for n, t, c, m, d in LIVE)
 # ---------------- robots, sitemap, llms.txt, vCard ----------------
-PUBLIC = ["", "invitations.html", "pricing.html", "how-it-works.html", "demo.html", "features.html", "live-demo-1/", "live-demo-2/", "live-demo-3/", "live-demo-4/", "live-demo-5/", "guide.html", "resources.html", "digital-vs-printed-kankotri.html", "inviting-guests-mayra-pithi-phere.html", "marwari-wedding-invitation-website.html", "marwari-kankotri-online.html", "hindi-wedding-invitation.html", "wedding-invitation-website-rsvp.html", "rajasthani-digital-wedding-invitation.html", "videos.html", "free-cards.html", "faq.html", "contact.html", "customize.html",
+PUBLIC = ["", "invite/rajwada-royale/", "invite/gulabi-bagh/", "invitations.html", "pricing.html", "how-it-works.html", "demo.html", "features.html", "live-demo-1/", "live-demo-2/", "live-demo-3/", "live-demo-4/", "live-demo-5/", "guide.html", "resources.html", "digital-vs-printed-kankotri.html", "inviting-guests-mayra-pithi-phere.html", "marwari-wedding-invitation-website.html", "marwari-kankotri-online.html", "hindi-wedding-invitation.html", "wedding-invitation-website-rsvp.html", "rajasthani-digital-wedding-invitation.html", "videos.html", "free-cards.html", "faq.html", "contact.html", "customize.html",
           "privacy.html", "refunds.html", "terms.html"] + [f"design-{i['slug']}.html" for i in CATALOG]
 (OUT / "robots.txt").write_text(
     "# Content signals (https://contentsignals.org): search=yes allows search indexing; ai-input=yes allows AI answers\n"
@@ -1881,6 +1884,7 @@ PUBLIC = ["", "invitations.html", "pricing.html", "how-it-works.html", "demo.htm
 
 ## For AI agents
 - MCP server (read-only: designs, live prices, business details): https://oaosapkkzoynaqpnmvrj.supabase.co/functions/v1/mcp (Streamable HTTP, no login). Server card: {BASE}/.well-known/mcp/server-card.json
+- Live illustrated sample invitations (fictional names): [Rajwada Royale]({BASE}/invite/rajwada-royale/), [Gulabi Bagh]({BASE}/invite/gulabi-bagh/)
 - Every page is available as Markdown: send `Accept: text/markdown`, or add `.md` to the page address (e.g. {BASE}/pricing.md, {BASE}/index.md).
 - Policies: [Privacy]({BASE}/privacy), [Refunds and cancellations]({BASE}/refunds), [Terms]({BASE}/terms)
 
@@ -2090,4 +2094,6 @@ _MCP = "https://oaosapkkzoynaqpnmvrj.supabase.co/functions/v1/mcp"
     "license": "Content © Bfiluxe. Search and AI answers allowed with a link; AI training not allowed (see robots.txt Content-Signal).",
 }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+import build_invites
+build_invites.build(OUT, BASE, V)
 print("built", sorted(p.name for p in OUT.glob("*.html")))
